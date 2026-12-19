@@ -1,6 +1,8 @@
 import tkinter as tk
 from tkinter import messagebox
 import os
+
+import action
 import keyboard as kb
 import json
 
@@ -181,9 +183,9 @@ def key_release(event, entry_field):
 
 def insert_data(list_of_com, input_data, action_combobox):
     data = input_data.get().strip()
-    action = action_combobox.get()  # Отримуємо значення з ComboBox
+    selected_action = action_combobox.get()
 
-    if not action:
+    if not selected_action:
         messagebox.showerror("Помилка", "Оберіть дію для комбінації")
         return
 
@@ -195,9 +197,8 @@ def insert_data(list_of_com, input_data, action_combobox):
         messagebox.showinfo("Увага", f"Комбінація '{data}' вже є у списку")
         return
 
-    # Додаємо комбінацію та дію до списку
-    list_of_com.insert(tk.END, (data, action))
-    kb.add_hotkey(data, lambda sc=data, action=action: execute_command(sc, action))
+    list_of_com.insert(tk.END, (data, selected_action))
+    kb.add_hotkey(data, lambda sc=data, act=selected_action: execute_command(sc, act))
 
 def delete_data(list_of_com):
     selected = list_of_com.curselection()
